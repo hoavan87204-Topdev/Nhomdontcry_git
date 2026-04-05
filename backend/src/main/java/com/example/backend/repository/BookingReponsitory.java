@@ -24,11 +24,12 @@ public interface BookingReponsitory extends JpaRepository<Booking, Long> {
     boolean existsByUserAndTourAndStatus(User userId, Tour tourId, String status);
 
     @Query("""
-        SELECT COALESCE(SUM(b.seat * t.price), 0)
-        FROM Booking b
-        JOIN b.tour t
-        """)
-        BigDecimal calculateTotalRevenue();
+    SELECT COALESCE(SUM(b.seat * t.price), 0)
+    FROM Booking b
+    JOIN b.tour t
+    WHERE b.status = 'CONFIRMED'
+    """)
+    BigDecimal calculateTotalRevenue();
     // join detail
     @Query("select b from Booking b join fetch b.user join fetch b.tour")
     List<Booking> findbyWithDetail();
